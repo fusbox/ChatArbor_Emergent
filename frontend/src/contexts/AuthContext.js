@@ -60,9 +60,11 @@ export const AuthProvider = ({ children }) => {
     try {
       await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
       setUser(null);
-      window.location.href = "/";
+      window.location.replace("/");
     } catch (error) {
       console.error("Logout failed:", error);
+      setUser(null);
+      window.location.replace("/");
     }
   };
 
