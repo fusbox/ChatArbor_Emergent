@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Star } from "lucide-react";
 import { toast } from "sonner";
-import ReactMarkdown from "react-markdown";
+// Removed ReactMarkdown due to React 19 compatibility issues
 import axios from "axios";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
