@@ -138,6 +138,9 @@ async def get_current_user(session_token: Optional[str] = None, authorization: O
     expires_at = session_doc['expires_at']
     if isinstance(expires_at, str):
         expires_at = datetime.fromisoformat(expires_at)
+    elif expires_at.tzinfo is None:
+        # If datetime is naive, assume it's UTC
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
     
     if expires_at < datetime.now(timezone.utc):
         return None
