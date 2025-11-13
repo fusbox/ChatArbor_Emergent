@@ -131,7 +131,15 @@ async def get_current_user(session_token: Optional[str] = None, authorization: O
         return None
     
     session_doc = await db.user_sessions.find_one({"session_token": token})
-    if not session_doc or datetime.fromisoformat(session_doc['expires_at']) < datetime.now(timezone.utc):
+    if not session_doc:
+        return None
+    
+    # Handle both datetime objects and ISO strings for expires_at
+    expires_at = session_doc['expires_at']
+    if isinstance(expires_at, str):
+        expires_at = datetime.fromisoformat(expires_at)
+    
+    if expires_at < datetime.now(timezone.utc):
         return None
     
     user_doc = await db.users.find_one({"id": session_doc["user_id"]}, {"_id": 0})
