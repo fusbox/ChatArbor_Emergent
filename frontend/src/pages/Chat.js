@@ -197,9 +197,9 @@ const MessageBubble = ({ message, user, onFeedback }) => {
           {isUser ? (
             <p className="whitespace-pre-wrap">{message.content}</p>
           ) : (
-            <ReactMarkdown className="prose prose-sm max-w-none">
+            <div className="prose prose-sm max-w-none whitespace-pre-wrap">
               {message.content}
-            </ReactMarkdown>
+            </div>
           )}
         </div>
         {!isUser && message.messageId && (
